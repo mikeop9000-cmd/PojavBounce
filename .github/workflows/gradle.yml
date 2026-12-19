@@ -18,10 +18,10 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Trust expired Maven SSL cert
+      - name: Bypass expired Maven SSL in build.gradle.kts
         run: |
-          openssl s_client -showcerts -servername https://nikoverflow.com -connect https://nikoverflow.com </dev/null 2>/dev/null | openssl x509 -outform PEM > nikoverflow.pem
-          sudo keytool -importcert -noprompt -trustcacerts -alias nikoverflow -file nikoverflow.pem -keystore "$JAVA_HOME/lib/security/cacerts" -storepass changeit
+          sed -i 's|https://nikoverflow.com|http://nikoverflow.com|g' build.gradle.kts
+          sed -i 's|url = uri("http://nikoverflow.com")|url = uri("http://nikoverflow.com"); isAllowInsecureProtocol = true|g' build.gradle.kts
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
