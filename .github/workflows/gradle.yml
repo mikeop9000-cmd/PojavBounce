@@ -20,7 +20,7 @@ jobs:
 
       - name: Trust expired Maven SSL cert
         run: |
-          openssl s_client -showcerts -connect https://nikoverflow.com </dev/null 2>/dev/null | openssl x509 -outform PEM > nikoverflow.pem
+          openssl s_client -showcerts -servername https://nikoverflow.com -connect https://nikoverflow.com </dev/null 2>/dev/null | openssl x509 -outform PEM > nikoverflow.pem
           sudo keytool -importcert -noprompt -trustcacerts -alias nikoverflow -file nikoverflow.pem -keystore "$JAVA_HOME/lib/security/cacerts" -storepass changeit
 
       - name: Set up Node.js
